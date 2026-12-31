@@ -10,42 +10,47 @@
  */
 class Solution {
 public:
-    ListNode* mergeTwoList(ListNode*l1 , ListNode*l2){
+    ListNode* mergeTWoList(ListNode*l1 , ListNode*l2){
         ListNode* dummy = new ListNode(-1);
         ListNode* temp = dummy;
-        while(l1!= NULL && l2!= NULL){
-            if(l1->val < l2->val){
+        while(l1!= NULL && l2!=NULL){
+            if(l1-> val < l2-> val){
                 temp-> next = l1;
-                l1 = l1->next;            
+                l1 = l1->next;
             }
             else{
                 temp-> next = l2;
                 l2 = l2->next;
             }
             temp = temp->next;
-            }
-            if(l1!=NULL){
-                temp->next = l1;
-            }
-            else{
-                temp->next =l2;
-            }
-            ListNode*Result = dummy->next;
-            delete dummy;
-            return Result;
-            
         }
-    
-
+        if(l1!=NULL){
+            temp-> next = l1;
+        }
+        else{
+            temp->next = l2;
+        }
+        ListNode* result = dummy->next;
+        delete dummy;
+        return result;
+    }
     ListNode* mergeKLists(vector<ListNode*>& lists) {
         int k = lists.size();
-        ListNode* merged = NULL;
-        for(int i =0; i<k; i++){
-            ListNode* temp = lists[i];
-
-            merged = mergeTwoList(temp,merged);
+        
+        if(k== 0){
+            return NULL;
         }
-        return merged;
+        for(int gap = 1; gap<k ; gap*=2){
+            for(int  i= 0; i+gap<k ;i+=gap*2){
+                
+                    lists[i] = mergeTWoList(lists[i], lists[i+gap]);
+
+                
+            }
+
+          
+        }
+        return lists[0];
         
     }
 };

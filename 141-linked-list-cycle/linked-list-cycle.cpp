@@ -9,14 +9,15 @@
 class Solution {
 public:
     bool hasCycle(ListNode *head) {
-        ListNode* temp = head;
-        unordered_set<ListNode*> visted;
-        while(temp!= NULL){
-            if(visted.count(temp) == 1){
+        ListNode* slow = head;
+        ListNode* fast = head;
+        while(fast!=NULL && fast->next!=NULL ){
+            slow = slow->next;
+            fast = fast->next->next;
+            if(slow == fast){
                 return true;
             }
-            visted.insert(temp);
-            temp = temp->next;
+            
         }
         return false;
         

@@ -9,20 +9,24 @@
 class Solution {
 public:
     ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) {
-        ListNode* temp = headA;
-        unordered_set<ListNode*> visited;
-        while(temp!=NULL){
-            visited.insert(temp);
-            temp = temp->next;
-        }
-        temp = headB;
-        while(temp!=NULL){
-            if(visited.count(temp) == 1){
-                return temp;
+        ListNode* t1 = headA;
+        ListNode* t2 = headB;
+        while(t1!= t2){
+            if(t1 == NULL){
+                t1 = headB;
             }
-            temp = temp->next;
+            else{
+                t1 = t1->next;
+            }
+            
+            if(t2 == NULL){
+                t2 = headA;
+            }
+            else{
+                t2 = t2->next;
+            }
+            
         }
-        return NULL;
-        
+        return t1;       
     }
 };
